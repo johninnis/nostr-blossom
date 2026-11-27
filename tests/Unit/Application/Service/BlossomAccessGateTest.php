@@ -297,14 +297,14 @@ final class BlossomAccessGateTest extends TestCase
     }
 
     /**
-     * @param array<string, BlossomFailure> $refusals keyed by the call that refuses
+     * @param array<string, BlossomFailure> $refusalsByCall
      */
-    private function gate(array $refusals = []): BlossomAccessGate
+    private function gate(array $refusalsByCall = []): BlossomAccessGate
     {
-        $answer = function (string $call, string $refusedBy) use ($refusals): ?BlossomFailure {
+        $answer = function (string $call, string $refusedBy) use ($refusalsByCall): ?BlossomFailure {
             $this->calls[] = $call;
 
-            return $refusals[$refusedBy] ?? null;
+            return $refusalsByCall[$refusedBy] ?? null;
         };
 
         $validator = $this->createStub(BlossomAuthValidatorInterface::class);

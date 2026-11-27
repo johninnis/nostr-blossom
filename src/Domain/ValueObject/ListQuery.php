@@ -86,10 +86,7 @@ final readonly class ListQuery
         return $this->until;
     }
 
-    /**
-     * The hash of the last blob of the previous page, or null for the first page. A page answers the
-     * blobs after it in uploaded-descending order and never includes the cursor's blob (BUD-12).
-     */
+    // Deliberate: the last blob of the previous page, which the next page never includes — see ADR-0030
     public function getCursor(): ?BlobHash
     {
         return $this->cursor;
